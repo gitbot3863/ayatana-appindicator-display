@@ -45,12 +45,12 @@ int main (int argc G_GNUC_UNUSED, char **argv G_GNUC_UNUSED)
     setlocale (LC_NUMERIC, "POSIX");
     bindtextdomain (GETTEXT_PACKAGE, LOCALEDIR);
     textdomain (GETTEXT_PACKAGE);
-    IndicatorDisplay *pService = indicator_display_new ();
+    IndicatorDisplay *pIndicator = indicator_display_new ();
     GMainLoop *pLoop = g_main_loop_new (NULL, FALSE);
     g_unix_signal_add (SIGINT, onQuit, pLoop);
     g_unix_signal_add (SIGTERM, onQuit, pLoop);
     g_main_loop_run (pLoop);
-    g_clear_object (&pService);
+    g_clear_object (&pIndicator);
     g_main_loop_unref (pLoop);
     g_object_unref (pApplication);
 

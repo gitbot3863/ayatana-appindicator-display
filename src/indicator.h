@@ -5,7 +5,7 @@
 
 G_BEGIN_DECLS
 
-#define INDICATOR_DISPLAY(pObject) (G_TYPE_CHECK_INSTANCE_CAST((pObject), INDICATOR_DISPLAY_TYPE, IndicatorDisplay))
+#define INDICATOR_DISPLAY(pObject) (G_TYPE_CHECK_INSTANCE_CAST ((pObject), INDICATOR_DISPLAY_TYPE, IndicatorDisplay))
 #define INDICATOR_DISPLAY_TYPE (indicator_display_get_type ())
 
 typedef struct
