@@ -1,5 +1,4 @@
-#ifndef INDICATOR_DISPLAY_H
-#define INDICATOR_DISPLAY_H
+#pragma once
 
 #include <ayatana-appindicator.h>
 
@@ -39,5 +38,3 @@ GType indicator_display_get_type (void);
 IndicatorDisplay* indicator_display_new (void);
 
 G_END_DECLS
-
-#endif
