@@ -13,9 +13,14 @@ elseif (CMAKE_BUILD_TYPE STREQUAL "Debug")
     add_compile_options (-Wextra -Wpedantic -Werror)
 endif ()
 
+set (CMAKE_INCLUDE_CURRENT_DIR ON)
+
 include (GNUInstallDirs)
 find_package (PkgConfig REQUIRED)
+find_package (GSettings REQUIRED)
+find_package (Intltool REQUIRED)
 pkg_check_modules (PROJECT REQUIRED IMPORTED_TARGET GLOBAL gio-unix-2.0 glib-2.0 libgeoclue-2.0 ayatana-appindicator-glib libayatana-common)
+
 add_subdirectory (src)
 add_subdirectory (data)
 add_subdirectory (po)

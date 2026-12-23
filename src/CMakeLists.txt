@@ -1,4 +1,6 @@
-add_executable ("ayatana-appindicator-display" main.c indicator.c elevation.c)
-target_compile_definitions ("ayatana-appindicator-display" PRIVATE G_LOG_DOMAIN="ayatana-appindicator-display" LOCALEDIR="${CMAKE_INSTALL_FULL_LOCALEDIR}" GETTEXT_PACKAGE="ayatana-appindicator-display")
-target_link_libraries ("ayatana-appindicator-display" PRIVATE PkgConfig::PROJECT -lm)
-install (TARGETS "ayatana-appindicator-display" RUNTIME DESTINATION ${CMAKE_INSTALL_FULL_BINDIR})
+# ayatana-appindicator-display
+
+add_executable (${CMAKE_PROJECT_NAME} main.c indicator.c elevation.c)
+target_compile_definitions (${CMAKE_PROJECT_NAME} PRIVATE G_LOG_DOMAIN="${CMAKE_PROJECT_NAME}" LOCALEDIR="${CMAKE_INSTALL_FULL_LOCALEDIR}" GETTEXT_PACKAGE="${CMAKE_PROJECT_NAME}")
+target_link_libraries (${CMAKE_PROJECT_NAME} PRIVATE PkgConfig::PROJECT m)
+install (TARGETS ${CMAKE_PROJECT_NAME} RUNTIME DESTINATION ${CMAKE_INSTALL_FULL_BINDIR})

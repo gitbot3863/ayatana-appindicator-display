@@ -4,7 +4,7 @@
 #include "indicator.h"
 #include "elevation.h"
 
-G_DEFINE_TYPE_WITH_PRIVATE (IndicatorDisplay, indicator_display, G_TYPE_OBJECT)
+G_DEFINE_TYPE_WITH_PRIVATE (IndicatorDisplay, indicatorDisplay, G_TYPE_OBJECT)
 
 typedef struct
 {
@@ -274,7 +274,7 @@ static void onDispose (GObject *pObject)
     g_clear_object (&self->pPrivate->pActionGroup);
     g_clear_object (&self->pPrivate->pMenu);
 
-    G_OBJECT_CLASS (indicator_display_parent_class)->dispose (pObject);
+    G_OBJECT_CLASS (indicatorDisplay_parent_class)->dispose (pObject);
 }
 
 static void onSettingsChanged (GSettings *pSettings G_GNUC_UNUSED, const gchar *sKey G_GNUC_UNUSED, gpointer pData)
@@ -282,9 +282,9 @@ static void onSettingsChanged (GSettings *pSettings G_GNUC_UNUSED, const gchar *
     updateColor (pData);
 }
 
-static void indicator_display_init (IndicatorDisplay *self)
+static void indicatorDisplay_init (IndicatorDisplay *self)
 {
-    self->pPrivate = indicator_display_get_instance_private (self);
+    self->pPrivate = indicatorDisplay_get_instance_private (self);
     self->pPrivate->nCallback = 0;
     self->pPrivate->pColorSchemeSettings = NULL;
     self->pPrivate->bAutoSliderUpdate = FALSE;
@@ -452,13 +452,13 @@ static void indicator_display_init (IndicatorDisplay *self)
     app_indicator_set_title (self->pPrivate->pIndicator, _("Display"));
 }
 
-static void indicator_display_class_init (IndicatorDisplayClass *pClass)
+static void indicatorDisplay_class_init (IndicatorDisplayClass *pClass)
 {
     GObjectClass *pObjectClass = G_OBJECT_CLASS (pClass);
     pObjectClass->dispose = onDispose;
 }
 
-IndicatorDisplay *indicator_display_new (void)
+IndicatorDisplay *indicatorDisplay_new (void)
 {
     GObject *pObject = g_object_new (INDICATOR_DISPLAY_TYPE, NULL);
 
